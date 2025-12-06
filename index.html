@@ -1,0 +1,79 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>WhatsNxt?</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand-wrap">
+      <h1 class="brand" id="app-title">WhatsNxt? ✨</h1>
+      <p class="tagline">Its Now Or Never!!</p>
+    </div>
+
+    <div class="controls">
+      <button id="sound-toggle" class="btn" aria-pressed="false">🔊 Enable sound</button>
+      <div class="seg-controls" role="tablist" aria-label="Filter tasks">
+        <button class="seg active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button class="seg" data-filter="today" role="tab" aria-selected="false">Today</button>
+        <button class="seg" data-filter="tomorrow" role="tab" aria-selected="false">Tomorrow</button>
+        <button class="seg" data-filter="later" role="tab" aria-selected="false">Later</button>
+        <button class="seg" data-filter="due" role="tab" aria-selected="false">Due 🔴</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="main" aria-labelledby="app-title">
+    <section class="add-panel" aria-labelledby="add-heading">
+      <h2 id="add-heading">Add task</h2>
+      <form id="task-form" autocomplete="off">
+        <label class="field">
+          <span class="label-text">Title <span aria-hidden="true">✳️</span></span>
+          <input id="title" name="title" type="text" required placeholder="e.g. Pack for morning ride" />
+        </label>
+
+        <label class="field">
+          <span class="label-text">Deadline (optional)</span>
+          <input id="deadline" name="deadline" type="datetime-local" />
+        </label>
+
+        <label class="field">
+          <span class="label-text">Priority</span>
+          <select id="priority" name="priority" aria-label="Priority">
+            <option value="high">High 🔥</option>
+            <option value="medium" selected>Medium ☀️</option>
+            <option value="low">Low 🌿</option>
+          </select>
+        </label>
+
+        <div class="form-actions">
+          <button id="add-btn" class="btn primary" type="submit">➕ Add task</button>
+          <button id="clear-btn" class="btn ghost" type="button" title="Clear form">Clear</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="list-panel" aria-labelledby="list-heading">
+      <h2 id="list-heading">Tasks</h2>
+      <div id="stats" class="stats" aria-hidden="true"></div>
+      <ul id="tasks" class="tasks" aria-live="polite" aria-atomic="false"></ul>
+    </section>
+
+    <aside class="priority-legend" aria-hidden="true">
+      <strong>Priorities</strong>
+      <ul>
+        <li><span class="chip high">High</span> — urgent</li>
+        <li><span class="chip medium">Medium</span> — normal</li>
+        <li><span class="chip low">Low</span> — later</li>
+      </ul>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script defer src="script.js"></script>
+</body>
+</html>
